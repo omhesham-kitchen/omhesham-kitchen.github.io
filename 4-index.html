@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطبخ أم هشام</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:#eef6f4;
+  background-image:
+    radial-gradient(circle at 20% 30%, #ffffff99 1.5px, transparent 1.6px),
+    radial-gradient(circle at 70% 60%, #bcdad588 1.5px, transparent 1.6px),
+    linear-gradient(160deg,#f4faf9 0%,#e9f4f2 55%,#dfeeeb 100%);
+  background-size:90px 90px,130px 130px,100% 100%;
+  color:#173f3a;
+  min-height:100dvh;
+  user-select:none;
+  overflow-x:hidden;
+}
+
+/* ---------- header ---------- */
+header{
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 16px 4px;
+}
+header .logo{font-weight:900;font-size:23px;color:#0d5f58;letter-spacing:.5px}
+header .logo span{font-size:21px}
+
+/* ---------- section chips (sticky) ---------- */
+.chips{
+  position:sticky;top:0;z-index:40;
+  display:flex;gap:8px;justify-content:flex-start;
+  overflow-x:auto;padding:10px 14px;
+  background:#eef6f4ee;backdrop-filter:blur(6px);
+  border-bottom:1px solid #d9eae6;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  border:2px solid #cfe4e0;background:#fff;color:#2d6a63;
+  border-radius:999px;padding:7px 16px;font-family:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;transition:.2s;white-space:nowrap;text-decoration:none;
+}
+.chip.on{background:#0d7a72;border-color:#0d7a72;color:#fff;box-shadow:0 4px 12px #0d7a7244}
+
+/* ---------- hero / cover ---------- */
+.hero{
+  max-width:520px;margin:18px auto 8px;padding:0 16px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+}
+.hero .plate{font-size:72px;line-height:1;filter:drop-shadow(0 8px 14px #1d5c5530)}
+.hero h1{font-size:40px;font-weight:900;color:#0b4f49;line-height:1.25}
+.hero .en{font-size:13px;color:#7fb5ad;letter-spacing:2px;font-weight:600}
+.hero .sub{font-size:16px;color:#4c7a73;font-weight:600}
+.hero .orn{font-size:18px;color:#7fb5ad;letter-spacing:8px}
+.wa-cover{
+  display:inline-flex;align-items:center;gap:8px;margin-top:4px;
+  background:#25d366;color:#fff;text-decoration:none;
+  font-weight:700;font-size:16px;padding:12px 26px;border-radius:999px;
+  box-shadow:0 8px 20px #1da85155;
+}
+.wa-cover svg{width:20px;height:20px;fill:#fff}
+.qrcard{
+  margin-top:8px;background:#fff;border:1px solid #d9eae6;border-radius:14px;
+  padding:12px 20px;display:flex;align-items:center;gap:16px;
+  box-shadow:0 6px 16px #1d5c5522;
+}
+.qrcard img{width:92px;height:92px;border-radius:8px;display:block}
+.qrcard .lbl{font-size:14px;font-weight:700;color:#4c7a73}
+.qrcard .num{font-size:19px;font-weight:900;color:#0b4f49;direction:ltr;letter-spacing:.5px}
+
+/* ---------- menu sections ---------- */
+.menu{max-width:980px;margin:0 auto;padding:10px 16px 90px}
+.menu-sec{margin-top:34px;scroll-margin-top:64px}
+.sec-head{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  padding:0 4px;
+}
+.sec-head .e{font-size:26px}
+.sec-head h2{font-size:24px;font-weight:900;color:#0b4f49}
+.sec-head .cnt{
+  font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:3px 12px;
+}
+.sec-head .line{flex:1;height:2px;background:#d9eae6;border-radius:2px}
+
+.grid{
+  display:grid;gap:14px;
+  grid-template-columns:repeat(3,1fr);
+}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:380px){.grid{gap:10px}}
+
+/* dish card = booklet page */
+.dish{
+  background:#fffdf8;border:1px solid #d9eae6;border-radius:14px;
+  box-shadow:0 10px 24px #1d5c5522, 0 2px 0 #d9eae6 inset;
+  padding:12px 12px 14px;position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  cursor:pointer;
+  opacity:0;transform:perspective(900px) rotateY(14deg) translateY(18px);
+  transition:opacity .5s, transform .5s cubic-bezier(.4,.1,.2,1);
+}
+.dish.show{opacity:1;transform:none}
+.dish::before{
+  content:"";position:absolute;inset:6px;border:2px dashed #cfe4e0;border-radius:10px;pointer-events:none;
+}
+.dish.spin{animation:flip .7s cubic-bezier(.4,.1,.2,1)}
+@keyframes flip{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(360deg)}}
+
+.photo{
+  width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;
+  border:1px solid #d9eae6;background:#eef7f5;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-empty{display:flex;flex-direction:column;align-items:center;gap:6px;color:#00000059}
+.ph-empty .e{font-size:52px;filter:drop-shadow(0 6px 10px #0002)}
+.ph-empty .t{font-size:12px;font-weight:600}
+.dname{font-size:17px;font-weight:900;color:#173f3a;text-align:center;line-height:1.4}
+.badge{
+  position:absolute;top:-8px;left:-6px;z-index:3;
+  background:#c25e10;color:#fff;font-size:12px;font-weight:900;
+  padding:4px 12px;border-radius:999px;transform:rotate(-8deg);
+  box-shadow:0 4px 10px #c25e1055;
+}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid #d9eae6;background:#e7f2ef;
+  padding:26px 16px 100px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+footer .f-logo{font-weight:900;font-size:19px;color:#0d5f58}
+footer .f-note{font-size:14px;color:#4c7a73;font-weight:600}
+footer .num{font-size:17px;font-weight:900;color:#0b4f49;direction:ltr}
+
+/* ---------- floating WhatsApp ---------- */
+.wabtn{
+  position:fixed;left:14px;bottom:14px;z-index:50;
+  display:flex;align-items:center;gap:8px;
+  background:#25d366;color:#fff;text-decoration:none;
+  font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;
+  box-shadow:0 8px 20px #1da85166;transition:.2s;font-family:inherit;
+}
+.wabtn:hover{transform:scale(1.05)}
+.wabtn svg{width:22px;height:22px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>🍽️</span> مطبخ أم هشام</div>
+</header>
+
+<nav class="chips" id="chips" aria-label="أقسام المنيو"></nav>
+
+<section class="hero">
+  <div class="plate">🍲</div>
+  <div class="orn">✦ ✦ ✦</div>
+  <h1>مطبخ أم هشام</h1>
+  <div class="en">OM HESHAM'S KITCHEN</div>
+  <div class="sub">أطيب أكلات بيتي، بحب ❤️</div>
+  <div class="sub" style="font-size:14px">📍 نجران · Najran</div>
+  <div class="sub" style="font-size:14px">🛵 التوصيل لباب البيت أو الاستلام من البيت متاح<br>
+    <span style="font-size:12px;color:#7fb5ad">Door-to-door delivery or pickup from home available</span></div>
+  <a class="wa-cover" id="waHero" href="#" target="_blank" rel="noopener">اطلبي من أم هشام</a>
+  <div class="qrcard">
+    <a id="waQr" href="#" target="_blank" rel="noopener"><img src="qr-wa.png" alt="QR واتساب أم هشام"></a>
+    <div>
+      <div class="lbl">للتواصل واتساب</div>
+      <div class="num">+966 55 430 1452</div>
+      <div class="lbl" style="font-size:12px">امسحي الكود أو دوسي عليه 📲</div>
+    </div>
+  </div>
+  <div class="orn">✦ ✦ ✦</div>
+</section>
+
+<main class="menu" id="menu"></main>
+
+<footer>
+  <div class="f-logo">🍽️ مطبخ أم هشام</div>
+  <div class="f-note">للتواصل واتساب</div>
+  <div class="num">+966 55 430 1452</div>
+  <div class="f-note" style="font-size:12px">📍 نجران · التوصيل لباب البيت أو الاستلام من البيت</div>
+</footer>
+
+<script>
+/* =========================================================
+   مطبخ أم هشام — منيو صفحة واحدة طويلة بالأقسام
+   ------------------------------------------------------------
+   إضافة أكلة جديدة = سطر واحد في DISHES:
+   { s:'main', n:'اسم الأكلة', img:'img/molokhia.jpg' }
+   - s: كود القسم من SECTIONS (offers / main / mahshi / app / salad / drinks)
+   - n: الاسم اللي يظهر تحت الصورة
+   - img: مسار الصورة (فاضي "" = مكان محجوز لسه مستني الصورة)
+   الصور تترفع في مجلد img/ جنب الملف ده.
+   إضافة قسم جديد = سطر واحد في SECTIONS.
+   ========================================================= */
+
+const SECTIONS = [
+  { id:'offers', name:'العروض',           emoji:'🏷️', c1:'#fdeeda', c2:'#f8cf9f', chip:'#c25e10', badge:true },
+  { id:'main',   name:'الأطباق الرئيسية', emoji:'🍗', c1:'#f6e3d9', c2:'#ecc3a8', chip:'#b85c38' },
+  { id:'mahshi', name:'المحاشي',          emoji:'🥬', c1:'#dcefd4', c2:'#a9d197', chip:'#4e7c3a' },
+  { id:'app',    name:'المقبلات',         emoji:'🥟', c1:'#fbeecb', c2:'#f2d488', chip:'#a8791f' },
+  { id:'salad',  name:'السلطات',          emoji:'🥗', c1:'#d9efe4', c2:'#9fd4bb', chip:'#2f7a58' },
+  { id:'drinks', name:'المشروبات',        emoji:'🍹', c1:'#d9e7f7', c2:'#a3c2e8', chip:'#2f5e8f' },
+];
+
+const DISHES = [
+  { s:'offers', n:'عرض اليوم',   img:'' },
+  { s:'offers', n:'عرض العيلة',  img:'' },
+  { s:'main',   n:'اسم الأكلة',  img:'' },
+  { s:'main',   n:'اسم الأكلة',  img:'' },
+  { s:'main',   n:'اسم الأكلة',  img:'' },
+  { s:'mahshi', n:'اسم الأكلة',  img:'' },
+  { s:'mahshi', n:'اسم الأكلة',  img:'' },
+  { s:'mahshi', n:'اسم الأكلة',  img:'' },
+  { s:'app',    n:'اسم الأكلة',  img:'' },
+  { s:'app',    n:'اسم الأكلة',  img:'' },
+  { s:'salad',  n:'اسم الأكلة',  img:'' },
+  { s:'salad',  n:'اسم الأكلة',  img:'' },
+  { s:'drinks', n:'اسم الأكلة',  img:'' },
+  { s:'drinks', n:'اسم الأكلة',  img:'' },
+];
+
+/* ---------- WhatsApp ---------- */
+const MAMA_WA = '966554301452'; /* رقم واتساب أم هشام */
+const WA_MSG = 'ممكن اطلب منك اوردر تعمليه .. هل انتي متاحة عندك وقت اليوم يا ام هشام ؟';
+const WA_LINK = 'https://wa.me/' + MAMA_WA + '?text=' + encodeURIComponent(WA_MSG);
+const WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .6-.2 1.4z"/></svg>';
+
+const arNum = n => Number(n).toLocaleString('ar-EG');
+const secOf = id => SECTIONS.find(s => s.id === id);
+
+/* wire WhatsApp links */
+const waHero = document.getElementById('waHero');
+waHero.href = WA_LINK;
+waHero.innerHTML = WA_SVG + ' اطلبي من أم هشام';
+document.getElementById('waQr').href = WA_LINK;
+
+/* floating button */
+const waFloat = document.createElement('a');
+waFloat.className = 'wabtn';
+waFloat.href = WA_LINK;
+waFloat.target = '_blank';
+waFloat.rel = 'noopener';
+waFloat.innerHTML = WA_SVG + '<span>اطلبي واتساب</span>';
+document.body.appendChild(waFloat);
+
+/* ---------- build chips + sections ---------- */
+const chipsEl = document.getElementById('chips');
+const menuEl = document.getElementById('menu');
+
+SECTIONS.forEach(s => {
+  const dishes = DISHES.filter(d => d.s === s.id);
+  if (!dishes.length) return;
+
+  const chip = document.createElement('a');
+  chip.className = 'chip';
+  chip.dataset.sec = s.id;
+  chip.href = '#sec-' + s.id;
+  chip.textContent = s.emoji + ' ' + s.name;
+  chipsEl.appendChild(chip);
+
+  const sec = document.createElement('section');
+  sec.className = 'menu-sec';
+  sec.id = 'sec-' + s.id;
+
+  const head = document.createElement('div');
+  head.className = 'sec-head';
+  head.innerHTML =
+    '<span class="e">' + s.emoji + '</span>' +
+    '<h2>' + s.name + '</h2>' +
+    '<span class="cnt" style="background:' + s.chip + '">' + arNum(dishes.length) + '</span>' +
+    '<span class="line"></span>';
+  sec.appendChild(head);
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+
+  dishes.forEach(d => {
+    const card = document.createElement('article');
+    card.className = 'dish';
+    const photo = d.img
+      ? '<img src="' + d.img + '" alt="' + d.n + '" loading="lazy">'
+      : '<div class="ph-empty"><div class="e">' + s.emoji + '</div><div class="t">صورة الأكلة هنا</div></div>';
+    card.innerHTML =
+      (s.badge ? '<div class="badge">عرض 🎉</div>' : '') +
+      '<div class="photo" style="background:linear-gradient(145deg,' + s.c1 + ',' + s.c2 + ')">' + photo + '</div>' +
+      '<div class="dname">' + d.n + '</div>';
+    /* booklet page-flip on tap */
+    card.addEventListener('click', () => {
+      card.classList.remove('spin');
+      void card.offsetWidth;
+      card.classList.add('spin');
+    });
+    grid.appendChild(card);
+  });
+
+  sec.appendChild(grid);
+  menuEl.appendChild(sec);
+});
+
+/* ---------- reveal on scroll (page-turn feel) ---------- */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+}, { threshold: .12 });
+document.querySelectorAll('.dish').forEach(c => io.observe(c));
+
+/* ---------- active chip while scrolling ---------- */
+const secEls = [...document.querySelectorAll('.menu-sec')];
+const chipEls = [...chipsEl.children];
+const io2 = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id.replace('sec-', '');
+      chipEls.forEach(c => c.classList.toggle('on', c.dataset.sec === id));
+      const on = chipsEl.querySelector('.chip.on');
+      if (on) on.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+    }
+  });
+}, { rootMargin: '-30% 0px -55% 0px' });
+secEls.forEach(s => io2.observe(s));
+</script>
+</body>
+</html>
