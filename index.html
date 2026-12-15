@@ -218,7 +218,6 @@ const SECTIONS = [
 const DISHES = [
   { s:'offers', n:'عرض اليوم',   img:'' },
   { s:'offers', n:'عرض العيلة',  img:'' },
-  { s:'offers', n:'الحلويات',   img:'' },
   { s:'main',   n:'مكرونة بشاميل', img:'img/macaroni-bechamel.jpg' },
   { s:'main',   n:'كشري مصري', img:'img/1-image-79278768.png' },
   { s:'mahshi', n:'محشي ورق عنب', img:'img/2-image-25a2e6c0.png' },
@@ -233,8 +232,13 @@ const DISHES = [
   { s:'app',    n:'اسم الأكلة',  img:'' },
   { s:'salad',  n:'اسم الأكلة',  img:'' },
   { s:'salad',  n:'اسم الأكلة',  img:'' },
-  { s:'drinks', n:'اسم الأكلة',  img:'' },
-  { s:'drinks', n:'اسم الأكلة',  img:'' },
+  { s:'drinks', n:'عصير برتقال', img:'img/juice-orange.png' },
+  { s:'drinks', n:'عصير مانجو', img:'img/juice-mango.png' },
+  { s:'drinks', n:'عصير تفاح', img:'img/juice-apple.png' },
+  { s:'drinks', n:'عصير جوافه', img:'img/juice-guava.png' },
+  { s:'drinks', n:'عصير فراوله', img:'img/juice-strawberry.png' },
+  { s:'drinks', n:'عصير مشكل فراوله وجوافه وبرتقال', img:'img/juice-mixed.png' },
+  { s:'drinks', n:'عصير عرايسي', img:'img/juice-araisy.png' },
 ];
 
 /* ---------- WhatsApp ---------- */
@@ -330,7 +334,7 @@ const io2 = new IntersectionObserver(es => {
       const id = e.target.id.replace('sec-', '');
       chipEls.forEach(c => c.classList.toggle('on', c.dataset.sec === id));
       const on = chipsEl.querySelector('.chip.on');
-      if (on) on.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+      if (on) chipsEl.scrollTo({ left: on.offsetLeft - (chipsEl.clientWidth - on.offsetWidth)/2, behavior:'smooth' });
     }
   });
 }, { rootMargin: '-30% 0px -55% 0px' });
